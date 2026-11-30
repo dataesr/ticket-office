@@ -55,14 +55,14 @@ export default function ActionBar({ variations }: { variations: Array<Variation>
         >
           {`Charger les fichiers sur OVH (${variationsWithStructureId.length})`}
         </Button>
-        <Button
+        {/* <Button
           icon="git-repository-commits-line"
           variant="secondary"
           onClick={() => setShowIndexModal(true)}
           disabled={!variationsWithUploadedFile.length}
         >
           {`Relancer un index BSO (${variationsWithUploadedFile.length})`}
-        </Button>
+        </Button> */}
       </ButtonGroup>
     </Container>
   )
