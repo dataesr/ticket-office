@@ -58,14 +58,3 @@ const SCANR_CONTRIBUTION_TYPES = [
 export const isFromScanR = (contribution: UnifiedContribution) =>
   contribution.fromApplication === "scanr" ||
   SCANR_CONTRIBUTION_TYPES.includes(contribution.contributionType || "");
-
-const PICTOGRAMS = "/artwork/pictograms";
-
-export const getContributionPictogram = (contribution: UnifiedContribution) => {
-  if (contribution.collectionName.startsWith("bso"))
-    return `${PICTOGRAMS}/document/document.svg`;
-  if (contribution.fromApplication === "tableaux")
-    return `${PICTOGRAMS}/digital/data-visualization.svg`;
-  if (isFromScanR(contribution)) return `${PICTOGRAMS}/digital/search.svg`;
-  return `${PICTOGRAMS}/digital/mail-send.svg`;
-};

@@ -1,19 +1,11 @@
 import { useState } from "react";
-import {
-  Col,
-  Link,
-  Notice,
-  Row,
-  Tab,
-  Tabs,
-  Text,
-  Title,
-} from "@dataesr/dsfr-plus";
-import MarkdownRenderer from "../../../components/markdown-renderer";
+import { Notice, Row, Tab, Tabs, Tile } from "@dataesr/dsfr-plus";
+import { cleanResponseMessage } from "../../../components/markdown-renderer/clean-response";
 import ResultsBar from "../../../components/pagination/results-bar";
 import BottomPaginationButtons from "../../../components/pagination/bottom-buttons";
 import type { EmailItem } from "../../../types";
 import { getContributionLink } from "../../../utils/contribution-links";
+import { getApplicationPictogram, getPreview } from "../../../utils/tile";
 
 const PAGE_SIZE = 10;
 
@@ -45,56 +37,33 @@ const EmailCard: React.FC<{ email: EmailItem; showSubject?: boolean }> = ({
     minute: "2-digit",
   });
   const sender = email.from?.[0];
-  const images = email.images ? Object.values(email.images) : [];
-
-  const title = `Envoyé par ${sender?.name || "Expéditeur inconnu"}`;
-  const contributionPath = getContributionPath(email);
 
   return (
-    <div className="fr-card fr-card--no-icon fr-enlarge-link fr-mb-3w">
-      <div className="fr-card__body">
-        <div className="fr-card__content">
-          <Title as="h2" className="fr-card__title">
-            {contributionPath ? (
-              <Link href={contributionPath}>{title}</Link>
-            ) : (
-              title
-            )}
-          </Title>
-          <div className="fr-card__desc">
-            {sender?.address && (
-              <Text size="sm" className="fr-text-mention--grey fr-mb-1w">
-                {sender.address}
-              </Text>
-            )}
-            {showSubject && (
-              <Text size="sm" className="fr-mb-1w">
-                Objet : <strong>{email.subject}</strong>
-              </Text>
-            )}
-            <MarkdownRenderer content={email.extractedText} clean />
-            {images.length > 0 && (
-              <Row gutters>
-                {images.map((image, index) => (
-                  <Col xs={12} md={4} key={index}>
-                    <img
-                      className="fr-responsive-img"
-                      src={`data:${image.contentType};base64,${image.base64}`}
-                      alt={`Pièce jointe ${index + 1}`}
-                    />
-                  </Col>
-                ))}
-              </Row>
-            )}
-          </div>
-          <div className="fr-card__end">
-            <Text className="fr-card__detail fr-icon-calendar-line">
-              Reçu le {formattedDate} à {formattedTime}
-            </Text>
-          </div>
-        </div>
-      </div>
-    </div>
+    <Tile
+      className="fr-mb-3w"
+      description={
+        <>
+          {showSubject && (
+            <>
+              Objet : <strong>{email.subject}</strong>
+              <br />
+            </>
+          )}
+          {getPreview(cleanResponseMessage(email.extractedText))}
+        </>
+      }
+      detail={[`Reçu le ${formattedDate} à ${formattedTime}`, sender?.address]
+        .filter(Boolean)
+        .join(" - ")}
+      horizontal
+      href={getContributionPath(email) || undefined}
+      pictogram={getApplicationPictogram(
+        email.collectionName ?? "",
+        email.fromApplication ?? undefined
+      )}
+      title={`Envoyé par ${sender?.name || "Expéditeur inconnu"}`}
+      titleAs="h2"
+    />
   );
 };
 
