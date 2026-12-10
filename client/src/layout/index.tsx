@@ -2,8 +2,8 @@ import { useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import {
   Button,
-  Container,
   FastAccess,
+  Footer,
   Header,
   Link,
   Logo,
@@ -14,12 +14,6 @@ import {
 } from "@dataesr/dsfr-plus";
 
 import { version } from "../../../package.json";
-import {
-  Footer,
-  FooterBody,
-  FooterBottom,
-  FooterTop,
-} from "../components/footer";
 import ProfileModal from "../components/profil-modal";
 import SwitchTheme from "./switch-theme";
 import "./styles.scss";
@@ -98,70 +92,30 @@ export default function Layout() {
         onSelectProfile={selectProfile}
       />
       <Outlet />
-      <Footer fluid={true}>
-        <FooterTop>
-          <Container>Le Guichet Numérique du DISD</Container>
-        </FooterTop>
-        <FooterBody>
-          <Logo
-            splitCharacter="|"
-            text="Ministère|de l'enseignement|supérieur|de la recherche et de l'espace"
-          />
-          <Link
-            className="fr-footer__content-link"
-            target="_blank"
-            rel="noreferrer noopener external"
-            title="[À MODIFIER - Intitulé] - nouvelle fenêtre"
-            href="https://legifrance.gouv.fr"
-          >
-            legifrance.gouv.fr
-          </Link>
-          <Link
-            className="fr-footer__content-link"
-            target="_blank"
-            rel="noreferrer noopener external"
-            title="[À MODIFIER - Intitulé] - nouvelle fenêtre"
-            href="https://gouvernement.fr"
-          >
-            gouvernement.fr
-          </Link>
-          <Link
-            className="fr-footer__content-link"
-            target="_blank"
-            rel="noreferrer noopener external"
-            title="[À MODIFIER - Intitulé] - nouvelle fenêtre"
-            href="https://service-public.fr"
-          >
-            service-public.fr
-          </Link>
-          <Link
-            className="fr-footer__content-link"
-            target="_blank"
-            rel="noreferrer noopener external"
-            title="[À MODIFIER - Intitulé] - nouvelle fenêtre"
-            href="https://data.gouv.fr"
-          >
-            data.gouv.fr
-          </Link>
-        </FooterBody>
-        <FooterBottom>
-          <button
-            aria-controls="fr-theme-modal"
-            className="fr-footer__bottom-link fr-icon-theme-fill fr-btn--icon-left"
-            data-fr-opened="false"
-          >
-            Paramètres d'affichage
-          </button>
-          <a
-            className="fr-footer__bottom-link"
-            href={`https://github.com/dataesr/ticket-office/releases/tag/v${version}`}
-            target="_blank"
-          >
-            Version de l'application {version}
-          </a>
-        </FooterBottom>
-        <SwitchTheme />
+      <Footer
+        brand="Ministère|de l'enseignement|supérieur|de la recherche et de l'espace"
+        className="fr-mt-3w"
+        description="Le Guichet Numérique du DISD"
+        id="footer"
+      >
+        <button
+          aria-controls="fr-theme-modal"
+          className="fr-icon-theme-fill fr-btn--icon-left"
+          data-fr-opened="false"
+          type="button"
+        >
+          Paramètres d'affichage
+        </button>
+        <Link
+          href={`https://github.com/dataesr/ticket-office/releases/tag/v${version}`}
+          rel="noopener external"
+          target="_blank"
+          title={`Version de l'application ${version} - nouvelle fenêtre`}
+        >
+          Version de l'application {version}
+        </Link>
       </Footer>
+      <SwitchTheme />
     </>
   );
 }
