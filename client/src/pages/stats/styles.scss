@@ -13,85 +13,6 @@
   gap: 1rem;
 }
 
-.stat-card {
-  background: var(--background-alt-grey);
-  border-radius: 0.5rem;
-  padding: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: transform 0.2s, box-shadow 0.2s;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  border-left: 4px solid var(--border-default-grey);
-
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-  }
-
-  &--primary {
-    border-left-color: var(--background-action-high-blue-france);
-  }
-
-  &--success {
-    border-left-color: #18753c;
-  }
-
-  &--info {
-    border-left-color: #0063cb;
-  }
-
-  &--warning {
-    border-left-color: #fc5d00;
-  }
-
-  &--secondary {
-    border-left-color: var(--border-default-grey);
-  }
-
-  &__icon {
-    font-size: 2.5rem;
-    line-height: 1;
-  }
-
-  &__content {
-    flex: 1;
-  }
-
-  &__label {
-    font-size: 0.875rem;
-    color: var(--text-mention-grey);
-    font-weight: 500;
-    margin-bottom: 0.25rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  &__value {
-    font-size: 2rem;
-    font-weight: 700;
-    color: var(--text-title-grey);
-    line-height: 1.2;
-
-    &--large {
-      font-size: 2.5rem;
-    }
-  }
-
-  &__meta {
-    font-size: 0.875rem;
-    color: var(--text-mention-grey);
-    margin-top: 0.25rem;
-  }
-
-  &__description {
-    font-size: 0.875rem;
-    color: var(--text-mention-grey);
-    margin-top: 0.5rem;
-  }
-}
-
 .stats-loading,
 .stats-error {
   margin-top: 2rem;
@@ -194,22 +115,6 @@
     .fr-btn {
       font-size: 0.875rem;
       padding: 0.5rem 0.75rem;
-    }
-  }
-
-  .stat-card {
-    padding: 1rem;
-
-    &__icon {
-      font-size: 2rem;
-    }
-
-    &__value {
-      font-size: 1.5rem;
-
-      &--large {
-        font-size: 2rem;
-      }
     }
   }
 

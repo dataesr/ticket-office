@@ -1,5 +1,7 @@
-import { Row, Col } from "@dataesr/dsfr-plus";
+import { Col, Row, Tile } from "@dataesr/dsfr-plus";
 import { formatDuration, formatNumber } from "./utils";
+
+const PICTOGRAMS = "/artwork/pictograms";
 
 interface MatomoStats {
   nb_uniq_visitors?: number;
@@ -14,103 +16,95 @@ interface StatsCardsProps {
   stats: MatomoStats;
 }
 
+const Value = ({ children }: { children: React.ReactNode }) => (
+  <span className="fr-h3">{children}</span>
+);
+
 const StatsCards = ({ stats }: StatsCardsProps) => {
   return (
     <>
       <Row gutters>
         {Number(stats.nb_uniq_visitors) > 0 && (
           <Col xs="12" md="6" lg="3">
-            <div className="stat-card stat-card--primary">
-              <div className="stat-card__icon">👥</div>
-              <div className="stat-card__content">
-                <div className="stat-card__label">Visiteurs uniques</div>
-                <div className="stat-card__value">
+            <Tile
+              description={
+                <Value>
                   {stats.nb_uniq_visitors
                     ? formatNumber(stats.nb_uniq_visitors)
                     : "N/A"}
-                </div>
-              </div>
-            </div>
+                </Value>
+              }
+              pictogram={`${PICTOGRAMS}/digital/avatar.svg`}
+              title="Visiteurs uniques"
+              titleAs="h2"
+            />
           </Col>
         )}
 
         {Number(stats.nb_visits) > 0 && (
           <Col xs="12" md="6" lg="3">
-            <div className="stat-card stat-card--success">
-              <div className="stat-card__icon">🔄</div>
-              <div className="stat-card__content">
-                <div className="stat-card__label">Visites</div>
-                <div className="stat-card__value">
-                  {formatNumber(stats.nb_visits)}
-                </div>
-              </div>
-            </div>
+            <Tile
+              description={<Value>{formatNumber(stats.nb_visits)}</Value>}
+              pictogram={`${PICTOGRAMS}/digital/internet.svg`}
+              title="Visites"
+              titleAs="h2"
+            />
           </Col>
         )}
 
         {Number(stats.nb_actions) > 0 &&
           Number.isFinite(stats.nb_actions / (stats.nb_visits || 1)) && (
             <Col xs="12" md="6" lg="3">
-              <div className="stat-card stat-card--info">
-                <div className="stat-card__icon">📄</div>
-                <div className="stat-card__content">
-                  <div className="stat-card__label">Pages vues</div>
-                  <div className="stat-card__value">
-                    {formatNumber(stats.nb_actions)}
-                  </div>
-                  {stats.nb_visits > 0 &&
-                    Number.isFinite(stats.nb_actions / stats.nb_visits) && (
-                      <div className="stat-card__meta">
-                        {(stats.nb_actions / stats.nb_visits).toFixed(1)} par
-                        visite
-                      </div>
-                    )}
-                </div>
-              </div>
+              <Tile
+                description={<Value>{formatNumber(stats.nb_actions)}</Value>}
+                detail={
+                  stats.nb_visits > 0 &&
+                  Number.isFinite(stats.nb_actions / stats.nb_visits) &&
+                  `${(stats.nb_actions / stats.nb_visits).toFixed(1)} par visite`
+                }
+                pictogram={`${PICTOGRAMS}/document/document.svg`}
+                title="Pages vues"
+                titleAs="h2"
+              />
             </Col>
           )}
 
         <Col xs="12" md="6" lg="3">
-          <div className="stat-card stat-card--warning">
-            <div className="stat-card__icon">⏱️</div>
-            <div className="stat-card__content">
-              <div className="stat-card__label">Durée moyenne</div>
-              <div className="stat-card__value">
-                {formatDuration(stats.avg_time_on_site)}
-              </div>
-            </div>
-          </div>
+          <Tile
+            description={
+              <Value>{formatDuration(stats.avg_time_on_site)}</Value>
+            }
+            pictogram={`${PICTOGRAMS}/digital/calendar.svg`}
+            title="Durée moyenne"
+            titleAs="h2"
+          />
         </Col>
       </Row>
 
       <Row gutters className="fr-mt-3w">
         <Col xs="12" md="6">
-          <div className="stat-card stat-card--secondary">
-            <div className="stat-card__content">
-              <div className="stat-card__label">Taux de rebond</div>
-              <div className="stat-card__value stat-card__value--large">
-                {stats.bounce_rate}
-              </div>
-              <div className="stat-card__description">
-                Pourcentage de visites d'une seule page
-              </div>
-            </div>
-          </div>
+          <Tile
+            description={<Value>{stats.bounce_rate}</Value>}
+            detail="Pourcentage de visites d'une seule page"
+            horizontal
+            pictogram={`${PICTOGRAMS}/digital/data-visualization.svg`}
+            title="Taux de rebond"
+            titleAs="h2"
+          />
         </Col>
         {Number(stats.nb_actions_per_visit) > 0 &&
           Number.isFinite(stats.nb_actions_per_visit) && (
             <Col xs="12" md="6">
-              <div className="stat-card stat-card--secondary">
-                <div className="stat-card__content">
-                  <div className="stat-card__label">Actions par visite</div>
-                  <div className="stat-card__value stat-card__value--large">
-                    {stats.nb_actions_per_visit.toFixed(1)}
-                  </div>
-                  <div className="stat-card__description">
-                    Nombre moyen d'actions par visite
-                  </div>
-                </div>
-              </div>
+              <Tile
+                description={
+                  <Value>{stats.nb_actions_per_visit.toFixed(1)}</Value>
+                }
+                detail="Nombre moyen d'actions par visite"
+                horizontal
+                pictogram={`${PICTOGRAMS}/digital/application.svg`}
+                title="Actions par visite"
+                titleAs="h2"
+              />
             </Col>
           )}
       </Row>
