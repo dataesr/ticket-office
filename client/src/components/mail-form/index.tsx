@@ -99,13 +99,16 @@ function EmailForm({
     <>
       <hr className="fr-mt-3w" />
       <div className="fr-select-group fr-mb-3w">
+        <label className="fr-label fr-text--bold" htmlFor={templateSelectId}>
+          Modèle de réponse
+        </label>
         <select
           id={templateSelectId}
           className="fr-select"
           value={selectedTemplate}
           onChange={handleTemplateChange}
         >
-          <option value="">Sélectionnez un template</option>
+          <option value="">Sélectionnez un modèle</option>
           {TEMPLATES.map((template) => (
             <option key={template.value} value={template.value}>
               {template.label}

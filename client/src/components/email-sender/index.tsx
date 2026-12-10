@@ -89,9 +89,9 @@ function EmailSender({
           ) : (
             <Alert
               variant="warning"
-              title="Alerte"
+              title="Réponse vide"
               titleAs="p"
-              description="Attention ! Vous n'avez pas encore rédigé de réponse."
+              description="Rédigez votre réponse avant de prévisualiser le mail."
             />
           )}
         </ModalContent>
