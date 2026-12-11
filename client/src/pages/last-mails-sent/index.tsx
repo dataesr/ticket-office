@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Container, Row, Text } from "@dataesr/dsfr-plus";
+import { Container, Notice, Row, Text } from "@dataesr/dsfr-plus";
 import Loader from "../../components/loader";
 import BottomPaginationButtons from "../../components/pagination/bottom-buttons";
 import ResultsBar from "../../components/pagination/results-bar";
@@ -132,6 +132,11 @@ const LastMailsSent: React.FC = () => {
           pageSize={PAGE_SIZE}
         />
 
+        {filteredEmails.length === 0 && (
+          <Notice type="info" closeMode="disallow">
+            Aucun mail ne correspond à votre recherche.
+          </Notice>
+        )}
         <LastMailsSentItem data={{ emails: pageEmails }} />
 
         <Row horizontalAlign="right">

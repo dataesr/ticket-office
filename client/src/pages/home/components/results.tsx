@@ -23,6 +23,7 @@ const Results = ({
       <Alert
         variant="error"
         closeMode="disallow"
+        titleAs="h2"
         title="Une erreur est survenue"
         description="Impossible de charger les contributions pour le moment. Veuillez réessayer plus tard."
       />
@@ -34,6 +35,7 @@ const Results = ({
       <Alert
         variant="info"
         closeMode="disallow"
+        titleAs="h2"
         title={
           hasActiveSearch ? "Aucun résultat" : "Aucune contribution récente"
         }

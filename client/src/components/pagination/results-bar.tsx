@@ -10,7 +10,9 @@ const ResultsBar = ({
   pageSize = 20,
 }: TopPaginationProps & { pageSize?: number }) => {
   const total = meta?.total ?? 0;
-  const from = total === 0 ? 0 : (page - 1) * pageSize + 1;
+  if (total === 0) return null;
+
+  const from = (page - 1) * pageSize + 1;
   const to = Math.min(page * pageSize, total);
 
   return (

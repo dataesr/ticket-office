@@ -1,4 +1,12 @@
-import { Col, Container, Notice, Row, Text, Title } from "@dataesr/dsfr-plus";
+import {
+  Alert,
+  Col,
+  Container,
+  Notice,
+  Row,
+  Text,
+  Title,
+} from "@dataesr/dsfr-plus";
 
 import ExportBasket from "./components/export-basket";
 import Loader from "../../../components/loader";
@@ -137,12 +145,14 @@ const ProductionsPage = () => {
           {!isLoading &&
           filteredContributions.length === 0 &&
           status === "new" ? (
-            <Notice type="success" closeMode="disallow" className="fr-mb-3w">
-              <Text bold>Félicitations ! Vous êtes à jour !</Text>
-              <Text>
-                Il n'y a actuellement aucune nouvelle contribution à traiter.
-              </Text>
-            </Notice>
+            <Alert
+              className="fr-mb-3w"
+              closeMode="disallow"
+              description="Il n'y a aucune nouvelle contribution à traiter."
+              title="Vous êtes à jour"
+              titleAs="h2"
+              variant="success"
+            />
           ) : !isLoading && filteredContributions.length === 0 ? (
             <Notice type="info" closeMode="disallow" className="fr-mb-3w">
               Aucune contribution ne correspond à votre recherche.
