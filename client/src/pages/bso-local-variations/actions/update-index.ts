@@ -1,10 +1,10 @@
-import { toast } from "react-toastify"
-import { Variation, VariationsTypes } from "../types"
+import { Toast, Variation, VariationsTypes } from "../types"
 import editVariations from "./edit-variations"
 
 export default async function updateIndex(
   api: VariationsTypes,
   variations: Array<Variation>,
+  toast: Toast,
   data: Record<string, unknown>
 ) {
   const indexName = data.index_name
@@ -26,12 +26,13 @@ export default async function updateIndex(
         variations.map((variation) => variation.id),
         { tags: { index: data.id } }
       )
-      toast.success(
-        `L'index ${indexName} a été lancé avec succès ! (id: ${data.id})`
-      )
+      toast?.({
+        title: `L'index ${indexName} a été lancé avec succès ! (id: ${data.id})`,
+        type: "success",
+      })
     })
     .catch((error) => {
       console.error("updateIndex error:", error.message)
-      toast.error("Une erreur est survenue lors de la création de l'index")
+      toast?.({ title: "Une erreur est survenue lors de la création de l'index", type: "error" })
     })
 }

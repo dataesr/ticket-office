@@ -1,4 +1,4 @@
-import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter } from "@dataesr/dsfr-plus"
+import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter, useToast } from "@dataesr/dsfr-plus"
 import { useVariationsContext } from "../context"
 import uploadFiles from "../actions/upload-files"
 import { Variation } from "../types"
@@ -13,6 +13,7 @@ export default function UploadModal({ variations, isOpen, onClose }: UploadModal
     api,
     data: { refetch },
   } = useVariationsContext()
+  const { toast } = useToast()
   const singleVariation = variations?.length === 1 ? variations[0] : null
 
   return (
@@ -35,7 +36,7 @@ export default function UploadModal({ variations, isOpen, onClose }: UploadModal
           <Button
             variant="primary"
             onClick={() => {
-              uploadFiles(api, variations).then(() => {
+              uploadFiles(api, variations, toast).then(() => {
                 refetch()
                 onClose()
               })

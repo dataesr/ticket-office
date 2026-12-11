@@ -1,4 +1,4 @@
-import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter, TextArea, TextInput } from "@dataesr/dsfr-plus"
+import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter, TextArea, TextInput, useToast } from "@dataesr/dsfr-plus"
 import { useVariationsContext } from "../context"
 import { Variation } from "../types"
 import { useState } from "react"
@@ -38,6 +38,7 @@ export default function IndexModal({ variations, isOpen, onClose }: IndexModalPr
     api,
     data: { refetch },
   } = useVariationsContext()
+  const { toast } = useToast()
   const [indexName, setIndexName] = useState<string>(defaultIndexName)
   const [textJSON, setTextJSON] = useState<string>(prettifyJSON(defaultJSON))
   const [isValidIndexName, setIsValidIndexName] = useState<boolean>(true)
@@ -115,7 +116,7 @@ export default function IndexModal({ variations, isOpen, onClose }: IndexModalPr
           <Button
             variant="primary"
             onClick={() => {
-              updateIndex(api, variations, { index_name: indexName, ...JSON.parse(textJSON) })
+              updateIndex(api, variations, toast, { index_name: indexName, ...JSON.parse(textJSON) })
               refetch()
             }}
             disabled={!isValidIndexName || !isValidJSON}

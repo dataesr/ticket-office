@@ -1,6 +1,13 @@
 import { useMemo, useState } from "react";
-import { toast } from "react-toastify";
-import { Badge, Button, ButtonGroup, Col, Row, Text } from "@dataesr/dsfr-plus";
+import {
+  Badge,
+  Button,
+  ButtonGroup,
+  Col,
+  Row,
+  Text,
+  useToast,
+} from "@dataesr/dsfr-plus";
 import { useDataList } from "../data-list-context";
 import { postHeaders } from "../../../../config/api";
 import { ContributionData } from "../../../../types";
@@ -10,6 +17,7 @@ type ExportBasketProps = { refetch: () => void };
 
 const ExportBasket = ({ refetch }: ExportBasketProps) => {
   const { dataList, setDataList } = useDataList();
+  const { toast } = useToast();
   const [isMinimized, setIsMinimized] = useState(false);
 
   const exportItems = useMemo(
@@ -66,7 +74,7 @@ const ExportBasket = ({ refetch }: ExportBasketProps) => {
     }));
 
     if (dataToExport.length === 0) {
-      toast.error("Aucune publication à exporter !");
+      toast?.({ title: "Aucune publication à exporter !", type: "error" });
       return;
     }
 
@@ -75,14 +83,12 @@ const ExportBasket = ({ refetch }: ExportBasketProps) => {
     await downloadXlsx(dataToExport);
 
     resetExports();
-    toast("Panier vidé après exportation !", {
-      style: { backgroundColor: "#c3fad5" },
-    });
+    toast?.({ title: "Panier vidé après exportation !", type: "success" });
   };
 
   const handleCopyToClipboardClick = async () => {
     if (exportItems.length === 0) {
-      toast.error("Aucune publication à copier !");
+      toast?.({ title: "Aucune publication à copier !", type: "error" });
       return;
     }
 
@@ -100,17 +106,21 @@ const ExportBasket = ({ refetch }: ExportBasketProps) => {
 
     try {
       await navigator.clipboard.writeText(formattedData);
-      toast.success("Données copiées dans le presse-papiers !");
+      toast?.({
+        title: "Données copiées dans le presse-papiers !",
+        type: "success",
+      });
     } catch {
-      toast.error("Erreur lors de la copie des données !");
+      toast?.({
+        title: "Erreur lors de la copie des données !",
+        type: "error",
+      });
     }
 
     await markAsTreated(exportItems.map((item) => item.contribution_id));
 
     resetExports();
-    toast("Panier vidé après la copie !", {
-      style: { backgroundColor: "#c3fad5" },
-    });
+    toast?.({ title: "Panier vidé après la copie !", type: "success" });
   };
 
   const handleRemoveClick = (publiId: string) => {
@@ -123,15 +133,16 @@ const ExportBasket = ({ refetch }: ExportBasketProps) => {
       )
     );
     if (removedItem) {
-      toast(`Élément retiré ! : ${removedItem.fullName}`, {
-        style: { backgroundColor: "#d64d00", color: "#fff" },
+      toast?.({
+        title: `Élément retiré ! : ${removedItem.fullName}`,
+        type: "info",
       });
     }
   };
 
   const handleClearClick = () => {
     resetExports();
-    toast("Panier vidé !", { style: { backgroundColor: "#c3fad5" } });
+    toast?.({ title: "Panier vidé !", type: "success" });
   };
 
   return (

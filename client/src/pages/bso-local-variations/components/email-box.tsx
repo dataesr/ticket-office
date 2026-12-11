@@ -9,6 +9,7 @@ import {
   ModalTitle,
   Row,
   TextArea,
+  useToast,
 } from "@dataesr/dsfr-plus"
 import { Variation } from "../types"
 import { notificationGetName, notificationGetTemplate } from "../config/notifications"
@@ -22,6 +23,7 @@ export default function EmailBox({ variation }: { variation: Variation }) {
     data: { refetch },
     getCommentsNameFromBSO,
   } = useVariationsContext()
+  const { toast } = useToast()
   const [userResponse, setUserResponse] = useState<string>("")
   const [notificationTag, setNotificationTag] = useState<string>("custom")
   const [showPreviewModal, setShowPreviewModal] = useState<boolean>(false)
@@ -69,7 +71,7 @@ export default function EmailBox({ variation }: { variation: Variation }) {
               <Button
                 variant="primary"
                 onClick={() => {
-                  sendEmails(api, [variation], notificationTag, userResponse).then(() => {
+                  sendEmails(api, [variation], toast, notificationTag, userResponse).then(() => {
                     setUserResponse("")
                     refetch()
                   })

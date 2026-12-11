@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { toast } from "react-toastify";
-import { Button, ButtonGroup, Col, Row } from "@dataesr/dsfr-plus";
+import { Button, ButtonGroup, Col, Row, useToast } from "@dataesr/dsfr-plus";
 import EditModal from "../../../../components/edit-modal";
 import { useDataList } from "../data-list-context";
 import { Contribute_Production } from "../../../../types";
@@ -20,6 +19,7 @@ const ContributorActions = ({
   const [idRefClicked, setIdRefClicked] = useState(false);
   const [scanRClicked, setScanRClicked] = useState(false);
   const { dataList, setDataList } = useDataList();
+  const { toast } = useToast();
 
   const handleExportAllClick = () => {
     const isToAdd = (item: (typeof dataList)[number]) =>
@@ -27,10 +27,13 @@ const ContributorActions = ({
     const addedCount = dataList.filter(isToAdd).length;
 
     if (addedCount === 0) {
-      toast.warn(
-        `Les publications de "${contribution.name}" sont déjà dans le panier ! Ou bien, le nom est différent de celui de la contribution. Veuillez vérifier, puis les entrer à la main`,
-        { style: { backgroundColor: "#f57c00", color: "#fff" } }
-      );
+      toast?.({
+        autoDismissAfter: 10000,
+        description:
+          "Ou bien, le nom est différent de celui de la contribution. Veuillez vérifier, puis les entrer à la main",
+        title: `Les publications de "${contribution.name}" sont déjà dans le panier !`,
+        type: "warning",
+      });
       return;
     }
 
@@ -39,12 +42,13 @@ const ContributorActions = ({
         isToAdd(item) ? { ...item, export: true } : item
       )
     );
-    toast(
-      addedCount === 1
-        ? `La publication de "${contribution.name}" a été ajoutée au panier`
-        : `Les publications de "${contribution.name}" ont été ajoutées au panier`,
-      { style: { backgroundColor: "#4caf50", color: "#fff" } }
-    );
+    toast?.({
+      title:
+        addedCount === 1
+          ? `La publication de "${contribution.name}" a été ajoutée au panier`
+          : `Les publications de "${contribution.name}" ont été ajoutées au panier`,
+      type: "success",
+    });
   };
 
   return (

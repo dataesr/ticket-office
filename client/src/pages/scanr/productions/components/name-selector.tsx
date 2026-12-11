@@ -1,6 +1,5 @@
 import { useEffect } from "react";
-import { toast } from "react-toastify";
-import { Col, Row } from "@dataesr/dsfr-plus";
+import { Col, Row, useToast } from "@dataesr/dsfr-plus";
 import ReactSelect, { CSSObjectWithLabel } from "react-select";
 import { levenshteinDistance } from "../../../../utils/compare";
 import { useDataList } from "../data-list-context";
@@ -22,6 +21,7 @@ export default function SelectWithNames({
 
   const { fullName, firstName, lastName } = propAuthorData || defaultAuthorData;
   const { dataList, setDataList } = useDataList();
+  const { toast } = useToast();
 
   const findClosestNameIndex = () => {
     const threshold = 7;
@@ -98,10 +98,10 @@ export default function SelectWithNames({
     if (selectedIndex === -1) return;
 
     if (hasExistingElement(true)) {
-      toast.warn(
-        `La publication de ${option.value} est déjà dans le panier !`,
-        { style: { backgroundColor: "#f57c00", color: "#fff" } }
-      );
+      toast?.({
+        title: `La publication de ${option.value} est déjà dans le panier !`,
+        type: "warning",
+      });
       return;
     }
 
@@ -117,8 +117,9 @@ export default function SelectWithNames({
         export: true,
       },
     ]);
-    toast(`La publication de ${option.value} a été ajoutée au panier`, {
-      style: { backgroundColor: "#4caf50", color: "#fff" },
+    toast?.({
+      title: `La publication de ${option.value} a été ajoutée au panier`,
+      type: "success",
     });
   };
 

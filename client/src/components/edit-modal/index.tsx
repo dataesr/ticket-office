@@ -1,5 +1,4 @@
 import { useId, useState } from "react";
-import { toast } from "react-toastify";
 import {
   Button,
   ButtonGroup,
@@ -13,6 +12,7 @@ import {
   TagGroup,
   TextArea,
   TextInput,
+  useToast,
 } from "@dataesr/dsfr-plus";
 import { postHeaders } from "../../config/api";
 import TagSelectionModal from "./modal-select-tags";
@@ -32,6 +32,7 @@ const EditModal: React.FC<EditModalProps> = ({
   allTags,
   apiRoute,
 }) => {
+  const { toast } = useToast();
   const statusSelectId = useId();
   const tagsInputId = useId();
   const extraTextareaId = useId();
@@ -100,10 +101,16 @@ const EditModal: React.FC<EditModalProps> = ({
 
       refetch();
       onClose();
-      toast.success("Les modifications ont été enregistrées avec succès !");
+      toast?.({
+        title: "Les modifications ont été enregistrées avec succès !",
+        type: "success",
+      });
     } catch (error) {
       console.error("Erreur lors de la soumission:", error);
-      toast.error("Une erreur est survenue lors de l'enregistrement");
+      toast?.({
+        title: "Une erreur est survenue lors de l'enregistrement",
+        type: "error",
+      });
     }
   };
 

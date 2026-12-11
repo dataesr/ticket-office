@@ -1,5 +1,4 @@
-import { toast } from "react-toastify";
-import { Variation, VariationsTypes } from "../types";
+import { Toast, Variation, VariationsTypes } from "../types";
 import editVariations from "./edit-variations";
 import { notificationGetTemplate } from "../config/notifications";
 
@@ -30,7 +29,7 @@ async function sendEmail(
     selectedProfile,
   };
 
-  fetch(url, {
+  return fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -49,6 +48,7 @@ async function sendEmail(
 export default async function sendEmails(
   api: VariationsTypes,
   variations: Array<Variation>,
+  toast: Toast,
   notification: string,
   response: string,
   useTemplate?: boolean,
@@ -69,7 +69,7 @@ export default async function sendEmails(
   if (variations.length === 1 && notification === "custom")
     inputs.status = nextStatusFromNotification[variations[0].tags?.notification] ?? "ongoing";
 
-  Promise.all(
+  return Promise.all(
     variations.map((variation) =>
       sendEmail(
         api,
@@ -85,22 +85,27 @@ export default async function sendEmails(
       )
     )
   )
-    .then(() => {
+    .then(async () => {
       if (["custom", "done", "scanr", "ongoing"].includes(notification)) {
-        editVariations(
+        await editVariations(
           api,
           variations.map((variation) => variation.id),
           inputs
         );
       }
-      toast.success(
-        variations?.length > 1
-          ? "Les emails ont été envoyés avec succès !"
-          : "L'email a été envoyé avec succès !"
-      );
+      toast?.({
+        title:
+          variations?.length > 1
+            ? "Les emails ont été envoyés avec succès !"
+            : "L'email a été envoyé avec succès !",
+        type: "success",
+      });
     })
     .catch((error) => {
       console.error("sendEmails error:", error.message);
-      toast.error("Une erreur est survenue lors de l'envoi des emails");
+      toast?.({
+        title: "Une erreur est survenue lors de l'envoi des emails",
+        type: "error",
+      });
     });
 }

@@ -1,5 +1,4 @@
-import { toast } from "react-toastify";
-import { Variation, VariationsTypes } from "../types";
+import { Toast, Variation, VariationsTypes } from "../types";
 import editVariations from "./edit-variations";
 import { getContainer } from "../config/containers";
 
@@ -17,7 +16,7 @@ async function uploadFile(api: VariationsTypes, variation: Variation) {
     buffer: variation.csv,
   };
 
-  fetch(url, {
+  return fetch(url, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -35,27 +34,32 @@ async function uploadFile(api: VariationsTypes, variation: Variation) {
 
 export default async function uploadFiles(
   api: VariationsTypes,
-  variations: Array<Variation>
+  variations: Array<Variation>,
+  toast: Toast
 ) {
   const inputs = { tags: { file: "uploaded" }, status: "ongoing" };
 
-  Promise.all(variations.map((variation) => uploadFile(api, variation)))
-    .then(() => {
-      editVariations(
+  return Promise.all(variations.map((variation) => uploadFile(api, variation)))
+    .then(async () => {
+      await editVariations(
         api,
         variations.map((variation) => variation.id),
         inputs
       );
-      toast.success(
-        variations?.length > 1
-          ? "Les fichiers ont été chargés sur OVH avec succès !"
-          : "Le fichier à été chargé sur OVH avec succès !"
-      );
+      toast?.({
+        title:
+          variations?.length > 1
+            ? "Les fichiers ont été chargés sur OVH avec succès !"
+            : "Le fichier a été chargé sur OVH avec succès !",
+        type: "success",
+      });
     })
     .catch((error) => {
       console.error("uploadFiles error:", error.message);
-      toast.error(
-        "Une erreur est survenue lors du chargement des fichiers sur OVH."
-      );
+      toast?.({
+        title:
+          "Une erreur est survenue lors du chargement des fichiers sur OVH.",
+        type: "error",
+      });
     });
 }

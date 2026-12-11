@@ -1,7 +1,6 @@
 import { useId, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { toast } from "react-toastify";
-import { Button, ButtonGroup, TextArea } from "@dataesr/dsfr-plus";
+import { Button, ButtonGroup, TextArea, useToast } from "@dataesr/dsfr-plus";
 import { postHeaders } from "../../config/api";
 
 const TEMPLATES = [
@@ -50,6 +49,7 @@ function EmailForm({
   contribution,
   apiRoute,
 }) {
+  const { toast } = useToast();
   const templateSelectId = useId();
   const responseTextareaId = useId();
   const [selectedTemplate, setSelectedTemplate] = useState("");
@@ -71,10 +71,10 @@ function EmailForm({
       return response.json();
     },
     onSuccess: () => {
-      toast.success("Tag ajouté avec succès !");
+      toast?.({ title: "Tag ajouté avec succès !", type: "success" });
     },
     onError: () => {
-      toast.error("Erreur lors de l'ajout du tag.");
+      toast?.({ title: "Erreur lors de l'ajout du tag.", type: "error" });
     },
   });
 

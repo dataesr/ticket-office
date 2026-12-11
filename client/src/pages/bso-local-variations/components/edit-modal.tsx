@@ -11,8 +11,8 @@ import {
   Tabs,
   TextInput,
   Container,
+  useToast,
 } from "@dataesr/dsfr-plus"
-import { toast } from "react-toastify"
 import { VARIATION_TAGS } from "../config/tags"
 import { VariationEditInputs, Variation } from "../types"
 import { useVariationsContext } from "../context"
@@ -29,6 +29,7 @@ export default function EditModal({ variations, isOpen, onClose }: EditModalProp
     api,
     data: { refetch },
   } = useVariationsContext()
+  const { toast } = useToast()
   const selectedProfile = localStorage.getItem("selectedProfile")
   const [inputs, setInputs] = useState<VariationEditInputs>({ team: selectedProfile || "" })
   const singleVariation = variations?.length === 1 ? variations[0] : null
@@ -83,11 +84,11 @@ export default function EditModal({ variations, isOpen, onClose }: EditModalProp
       .then(() => {
         refetch()
         onClose()
-        toast.success("Les modifications ont été enregistrées avec succès !")
+        toast?.({ title: "Les modifications ont été enregistrées avec succès !", type: "success" })
       })
       .catch((error) => {
         console.error("Une erreur est survenue lors de l'enregistrement: ", error.message)
-        toast.error("Une erreur est survenue lors de l'enregistrement")
+        toast?.({ title: "Une erreur est survenue lors de l'enregistrement", type: "error" })
       })
   }
 

@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { toast } from "react-toastify";
 import {
   Alert,
   Modal,
   ModalContent,
   ModalTitle,
   Text,
+  useToast,
 } from "@dataesr/dsfr-plus";
 import EmailForm from "../mail-form";
 import { Contribution, Contribute_Production } from "../../types";
@@ -23,6 +23,7 @@ function EmailSender({
   apiRoute,
   collectionName,
 }: EmailSenderProps) {
+  const { toast } = useToast();
   const [userResponse, setUserResponse] = useState("");
   const [showPreviewModal, setShowPreviewModal] = useState(false);
   const apiBaseUrl = "/api/reply-to-contribution";
@@ -55,10 +56,10 @@ function EmailSender({
 
       refetch();
       setUserResponse("");
-      toast.success("Mail envoyé!");
+      toast?.({ title: "Mail envoyé !", type: "success" });
     } catch (error) {
       console.error("Erreur lors de l'envoi du mail", error);
-      toast.error("Erreur lors de l'envoi du mail");
+      toast?.({ title: "Erreur lors de l'envoi du mail", type: "error" });
     }
   };
 

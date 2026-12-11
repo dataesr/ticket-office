@@ -1,4 +1,4 @@
-import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter, TextArea, Notice, Text } from "@dataesr/dsfr-plus"
+import { Modal, ModalTitle, ModalContent, Container, Button, ModalFooter, TextArea, Notice, Text, useToast } from "@dataesr/dsfr-plus"
 import { useVariationsContext } from "../context"
 import { notificationGetTemplate } from "../config/notifications"
 import sendEmails from "../actions/send-email"
@@ -17,6 +17,7 @@ export default function EmailModal({ variations, isOpen, onClose }: EmailModalPr
     getCommentsNameFromBSO,
     getCodeFromBSO,
   } = useVariationsContext();
+  const { toast } = useToast()
   const singleVariation = variations?.length === 1 ? variations[0] : null
   const useTemplate = !singleVariation
   const displayStructureId = singleVariation?.structure?.id || "${structureId}"
@@ -60,7 +61,7 @@ export default function EmailModal({ variations, isOpen, onClose }: EmailModalPr
           <Button
             variant="primary"
             onClick={() => {
-              sendEmails(api, variations, "done", null, useTemplate, getCommentsNameFromBSO).then(() => {
+              sendEmails(api, variations, toast, "done", null, useTemplate, getCommentsNameFromBSO).then(() => {
                 refetch()
                 onClose()
               })

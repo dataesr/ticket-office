@@ -1,3 +1,7 @@
+import { useToast } from "@dataesr/dsfr-plus"
+
+export type Toast = ReturnType<typeof useToast>["toast"]
+
 export interface Variation {
   id: string
   contact: {
