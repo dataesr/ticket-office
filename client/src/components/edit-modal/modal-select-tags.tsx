@@ -4,9 +4,11 @@ import {
   ButtonGroup,
   Modal,
   ModalContent,
+  ModalFooter,
   ModalTitle,
   SelectableTag,
   TagGroup,
+  TextInput,
 } from "@dataesr/dsfr-plus";
 import { TagSelectionModalProps } from "../../types";
 
@@ -15,6 +17,7 @@ const TagSelectionModal: React.FC<TagSelectionModalProps> = ({
   allTags,
   onClose,
 }) => {
+  const [query, setQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
 
   const toggleTag = (tag: string) => {
@@ -23,37 +26,49 @@ const TagSelectionModal: React.FC<TagSelectionModalProps> = ({
     );
   };
 
-  const handleCancel = () => {
+  const close = (tags: string[]) => {
+    setQuery("");
     setSelectedTags([]);
-    onClose([]);
+    onClose(tags);
   };
 
   return (
-    <Modal isOpen={isOpen} hide={handleCancel}>
-      <ModalTitle>Sélectionner des tags</ModalTitle>
+    <Modal isOpen={isOpen} hide={() => close([])}>
+      <ModalTitle>Choisir parmi les tags existants</ModalTitle>
       <ModalContent>
-        <TagGroup className="fr-mb-4w">
-          {allTags.map((tag) => (
-            <SelectableTag
-              key={tag}
-              type="button"
-              size="sm"
-              selected={selectedTags.includes(tag)}
-              onClick={() => toggleTag(tag)}
-            >
-              {tag}
-            </SelectableTag>
-          ))}
+        <TextInput
+          type="search"
+          label="Filtrer les tags"
+          disableAutoValidation
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <TagGroup>
+          {allTags
+            .filter((tag) => tag.includes(query.trim().toUpperCase()))
+            .map((tag) => (
+              <SelectableTag
+                key={tag}
+                type="button"
+                size="sm"
+                selected={selectedTags.includes(tag)}
+                onClick={() => toggleTag(tag)}
+              >
+                {tag}
+              </SelectableTag>
+            ))}
         </TagGroup>
-        <ButtonGroup align="right" isReversed>
-          <Button type="button" onClick={() => onClose(selectedTags)}>
+      </ModalContent>
+      <ModalFooter>
+        <ButtonGroup align="right" isInlineFrom="lg" isReversed>
+          <Button type="button" onClick={() => close(selectedTags)}>
             Valider
           </Button>
-          <Button type="button" variant="secondary" onClick={handleCancel}>
+          <Button type="button" variant="secondary" onClick={() => close([])}>
             Annuler
           </Button>
         </ButtonGroup>
-      </ModalContent>
+      </ModalFooter>
     </Modal>
   );
 };

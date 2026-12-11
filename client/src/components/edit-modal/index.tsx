@@ -7,6 +7,7 @@ import {
   DismissibleTag,
   Modal,
   ModalContent,
+  ModalFooter,
   ModalTitle,
   Row,
   TagGroup,
@@ -16,6 +17,12 @@ import {
 import { postHeaders } from "../../config/api";
 import TagSelectionModal from "./modal-select-tags";
 import { EditModalProps, Inputs } from "../../types";
+
+const parseTags = (text: string) =>
+  text
+    .split(",")
+    .map((tag) => tag.trim().toUpperCase())
+    .filter(Boolean);
 
 const EditModal: React.FC<EditModalProps> = ({
   isOpen,
@@ -83,6 +90,7 @@ const EditModal: React.FC<EditModalProps> = ({
         headers: postHeaders,
         body: JSON.stringify({
           ...inputs,
+          tags: [...new Set([...inputs.tags, ...parseTags(tagInput)])],
           team: [selectedProfile],
           extra: extraEntries,
         }),
@@ -99,16 +107,11 @@ const EditModal: React.FC<EditModalProps> = ({
     }
   };
 
-  const handleTagInputChange = () => {
-    const tagsArray = tagInput
-      .split(",")
-      .map((tag) => tag.trim().toUpperCase())
-      .filter((tag) => tag !== "");
-
-    if (tagsArray.length > 0) {
-      handleInputChange("tags", [...inputs.tags, ...tagsArray]);
-      setTagInput("");
-    }
+  const addTypedTags = () => {
+    handleInputChange("tags", [
+      ...new Set([...inputs.tags, ...parseTags(tagInput)]),
+    ]);
+    setTagInput("");
   };
 
   const handleTagRemove = (tagToRemove: string) => {
@@ -139,47 +142,35 @@ const EditModal: React.FC<EditModalProps> = ({
             </select>
           </div>
 
-          <Row gutters className="fr-mb-2w">
-            <Col xs={12} md={6}>
-              <TextInput
-                id={tagsInputId}
-                type="text"
-                label="Ajouter des tags"
-                hint="Séparez les tags par des virgules"
-                disableAutoValidation
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-              />
-              {tagInput && (
-                <Button
+          <TextInput
+            id={tagsInputId}
+            type="text"
+            label="Ajouter des tags"
+            hint="Séparez les tags par des virgules, puis appuyez sur Entrée"
+            disableAutoValidation
+            value={tagInput}
+            onChange={(e) => setTagInput(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              addTypedTags();
+            }}
+          />
+          {inputs.tags.length > 0 && (
+            <TagGroup>
+              {inputs.tags.map((tag) => (
+                <DismissibleTag
+                  key={tag}
                   type="button"
-                  variant="secondary"
                   size="sm"
-                  className="fr-mt-1w"
-                  onClick={handleTagInputChange}
+                  aria-label={`Retirer le tag ${tag}`}
+                  onClick={() => handleTagRemove(tag)}
                 >
-                  Valider
-                </Button>
-              )}
-            </Col>
-            <Col xs={12} md={6}>
-              {inputs.tags.length > 0 && (
-                <TagGroup>
-                  {inputs.tags.map((tag) => (
-                    <DismissibleTag
-                      key={tag}
-                      type="button"
-                      size="sm"
-                      aria-label={`Retirer le tag ${tag}`}
-                      onClick={() => handleTagRemove(tag)}
-                    >
-                      {tag}
-                    </DismissibleTag>
-                  ))}
-                </TagGroup>
-              )}
-            </Col>
-          </Row>
+                  {tag}
+                </DismissibleTag>
+              ))}
+            </TagGroup>
+          )}
 
           <Button
             type="button"
@@ -188,7 +179,7 @@ const EditModal: React.FC<EditModalProps> = ({
             className="fr-mb-3w"
             onClick={() => setShowTagModal(true)}
           >
-            Sélectionner des tags
+            Choisir parmi les tags existants
           </Button>
 
           <Row gutters className="fr-mb-3w">
@@ -216,7 +207,9 @@ const EditModal: React.FC<EditModalProps> = ({
             </Col>
           </Row>
 
-          <ButtonGroup align="right" isReversed>
+        </ModalContent>
+        <ModalFooter>
+          <ButtonGroup align="right" isInlineFrom="lg" isReversed>
             <Button type="button" onClick={handleSubmit}>
               Enregistrer
             </Button>
@@ -224,7 +217,7 @@ const EditModal: React.FC<EditModalProps> = ({
               Annuler
             </Button>
           </ButtonGroup>
-        </ModalContent>
+        </ModalFooter>
       </Modal>
 
       <TagSelectionModal
