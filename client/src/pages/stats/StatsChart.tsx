@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Highcharts from "highcharts";
+import "highcharts/modules/accessibility";
 
 interface StatsChartProps {
   evolutionData: Record<

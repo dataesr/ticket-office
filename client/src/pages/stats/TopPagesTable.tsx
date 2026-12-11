@@ -1,4 +1,4 @@
-import { Row, Col } from "@dataesr/dsfr-plus";
+import { Col, Row, Title } from "@dataesr/dsfr-plus";
 import { formatDuration, formatNumber } from "./utils";
 
 interface TopPage {
@@ -19,7 +19,9 @@ const TopPagesTable = ({ topPages }: TopPagesTableProps) => {
     <Row gutters className="fr-mt-3w">
       <Col xs="12">
         <div className="stat-table">
-          <h4 className="stat-table__title">📊 Pages les plus visitées</h4>
+          <Title as="h2" className="fr-mb-2w" look="h6">
+            Pages les plus visitées
+          </Title>
           <table className="fr-table">
             <thead>
               <tr>

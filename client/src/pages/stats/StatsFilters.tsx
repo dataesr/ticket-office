@@ -1,5 +1,17 @@
-import { Row, Col } from "@dataesr/dsfr-plus";
+import {
+  Col,
+  Row,
+  SegmentedControl,
+  SegmentedElement,
+} from "@dataesr/dsfr-plus";
 import { MATOMO_SITES } from "../../config/matomo-sites";
+
+const QUICK_DATES = [
+  { value: "today", label: "Aujourd'hui" },
+  { value: "yesterday", label: "Hier" },
+  { value: "last7", label: "7 derniers jours" },
+  { value: "last30", label: "30 derniers jours" },
+];
 
 interface StatsFiltersProps {
   site: string;
@@ -26,7 +38,7 @@ const StatsFilters = ({
     <div className="stats-filters">
       <Row gutters>
         <Col xs="12" sm="6" md="5">
-          <div className="filter-group">
+          <div>
             <label htmlFor="site-select" className="fr-label">
               Application
             </label>
@@ -53,7 +65,9 @@ const StatsFilters = ({
               id="period-select"
               className="fr-select"
               value={period}
-              onChange={(e) => setPeriod(e.target.value as StatsFiltersProps["period"])}
+              onChange={(e) =>
+                setPeriod(e.target.value as StatsFiltersProps["period"])
+              }
             >
               <option value="day">Jour</option>
               <option value="week">Semaine</option>
@@ -77,52 +91,22 @@ const StatsFilters = ({
           </div>
         </Col>
       </Row>
-      <Row gutters className="fr-mt-2w">
-        <Col xs="12">
-          <div className="filter-group">
-            <button
-              type="button"
-              className={`fr-btn fr-btn--sm fr-mr-1w ${
-                isQuickActive("today") ? "fr-btn--primary" : "fr-btn--secondary"
-              }`}
-              onClick={() => handleQuickDate("today")}
-            >
-              Aujourd'hui
-            </button>
-            <button
-              type="button"
-              className={`fr-btn fr-btn--sm fr-mr-1w ${
-                isQuickActive("yesterday")
-                  ? "fr-btn--primary"
-                  : "fr-btn--secondary"
-              }`}
-              onClick={() => handleQuickDate("yesterday")}
-            >
-              Hier
-            </button>
-            <button
-              type="button"
-              className={`fr-btn fr-btn--sm fr-mr-1w ${
-                isQuickActive("last7") ? "fr-btn--primary" : "fr-btn--secondary"
-              }`}
-              onClick={() => handleQuickDate("last7")}
-            >
-              7 derniers jours
-            </button>
-            <button
-              type="button"
-              className={`fr-btn fr-btn--sm ${
-                isQuickActive("last30")
-                  ? "fr-btn--primary"
-                  : "fr-btn--secondary"
-              }`}
-              onClick={() => handleQuickDate("last30")}
-            >
-              30 derniers jours
-            </button>
-          </div>
-        </Col>
-      </Row>
+      <SegmentedControl
+        className="fr-mt-2w"
+        isLegendHidden
+        label="Raccourcis de date"
+        name="quick-date"
+        onChangeValue={handleQuickDate}
+      >
+        {QUICK_DATES.map(({ value, label }) => (
+          <SegmentedElement
+            checked={isQuickActive(value)}
+            key={value}
+            label={label}
+            value={value}
+          />
+        ))}
+      </SegmentedControl>
     </div>
   );
 };

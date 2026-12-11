@@ -1,4 +1,4 @@
-import { Row, Col } from "@dataesr/dsfr-plus";
+import { Col, Row, Title } from "@dataesr/dsfr-plus";
 import { formatNumber, getDeviceIcon, getReferrerLabel } from "./utils";
 
 interface Referrer {
@@ -52,9 +52,9 @@ const StatsLists = ({
         {referrers && referrers.length > 0 && (
           <Col xs="12" md="6">
             <div className="stat-list">
-              <h4 className="stat-list__title">
-                🔗 Provenances des connexions
-              </h4>
+              <Title as="h2" className="fr-mb-2w" look="h6">
+                Provenances des connexions
+              </Title>
               <ul className="stat-list__items">
                 {referrers.map((referrer, index) => (
                   <li key={index} className="stat-list__item">
@@ -79,7 +79,7 @@ const StatsLists = ({
         {devices && devices.length > 0 && (
           <Col xs="12" md="6">
             <div className="stat-list">
-              <h4 className="stat-list__title">📱 Types d'appareils</h4>
+              <Title as="h2" className="fr-mb-2w" look="h6">Types d'appareils</Title>
               <ul className="stat-list__items">
                 {devices
                   .filter((d) => Number(d.nb_visits) > 0)
@@ -114,7 +114,7 @@ const StatsLists = ({
         <Row gutters className="fr-mt-3w">
           <Col xs="12" md="6">
             <div className="stat-list">
-              <h4 className="stat-list__title">💽 Systèmes d'exploitation</h4>
+              <Title as="h2" className="fr-mb-2w" look="h6">Systèmes d'exploitation</Title>
               <ul className="stat-list__items">
                 {osFamilies
                   .filter((o) => Number(o.nb_visits) > 0)
@@ -143,7 +143,7 @@ const StatsLists = ({
         {regions && regions.length > 0 && (
           <Col xs="12" md="6">
             <div className="stat-list">
-              <h4 className="stat-list__title">🌍 Régions</h4>
+              <Title as="h2" className="fr-mb-2w" look="h6">Régions</Title>
               <ul className="stat-list__items">
                 {regions
                   .filter((r) => Number(r.nb_visits) > 0)
@@ -169,7 +169,7 @@ const StatsLists = ({
         {cities && cities.length > 0 && (
           <Col xs="12" md="6">
             <div className="stat-list">
-              <h4 className="stat-list__title">🏙️ Villes</h4>
+              <Title as="h2" className="fr-mb-2w" look="h6">Villes</Title>
               <ul className="stat-list__items">
                 {cities
                   .filter((c) => Number(c.nb_visits) > 0)

@@ -8,7 +8,6 @@
   margin-bottom: 2rem;
   padding: 1rem;
   background-color: var(--background-alt-grey);
-  border-radius: 0.5rem;
   flex-wrap: wrap;
   gap: 1rem;
 }
@@ -23,13 +22,6 @@
   border-radius: 0.5rem;
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-
-  &__title {
-    margin: 0 0 1rem 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text-title-grey);
-  }
 
   .fr-table {
     width: 100%;
@@ -61,13 +53,6 @@
   padding: 1.5rem;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
   height: 100%;
-
-  &__title {
-    margin: 0 0 1rem 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--text-title-grey);
-  }
 
   &__items {
     list-style: none;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Container, DismissibleTag } from "@dataesr/dsfr-plus";
+import { Alert, Container, DismissibleTag } from "@dataesr/dsfr-plus";
 import {
   useMatomoStats,
   useMatomoTopPages,
@@ -123,10 +123,13 @@ const GetStats = () => {
         {isLoading && <Loader />}
 
         {error && (
-          <div className="fr-callout fr-callout--error fr-mt-3w">
-            <h3 className="fr-callout__title">Erreur</h3>
-            <p className="fr-callout__text">{error.message}</p>
-          </div>
+          <Alert
+            className="fr-mt-3w"
+            description={error.message}
+            title="Erreur"
+            titleAs="h2"
+            variant="error"
+          />
         )}
 
         {stats && !isLoading && !error && (
