@@ -81,8 +81,8 @@ export default function Layout() {
           {navLink("/tableaux-contact", "Tableaux")}
           {navLink("/last-mails-sent", "Derniers mails envoyés")}
           {navLink("/last-mails-received", "Derniers mails reçus")}
-          {navLink("/statistiques", "Les stats")}
-          {navLink("/certificats", "Les Certificats")}
+          {navLink("/statistiques", "Statistiques")}
+          {navLink("/certificats", "Certificats")}
         </Nav>
       </Header>
       <ProfileModal

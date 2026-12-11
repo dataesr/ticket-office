@@ -105,7 +105,7 @@ const GetStats = () => {
   return (
     <main id="content">
       <PageBanner
-        title="Statistiques Matomo"
+        title="Statistiques de fréquentation"
         description={`Statistiques de ${currentSiteName}`}
       />
       <Container className="fr-mt-5w">
