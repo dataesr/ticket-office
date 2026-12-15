@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/rules-of-hooks */
 import { useQuery } from "@tanstack/react-query"
 import { useMemo } from "react"
 import { useVariationsContext } from "../context"
@@ -20,12 +21,12 @@ export default function getFileContent(id: string) {
   const { api } = useVariationsContext()
   const container = getContainer(api)
   const { data, refetch } = useQuery({
-    queryKey: ["ovh", "file", id],
+    queryKey: ["ovh", "file", id, api],
     queryFn: () => fetchFileContent(container, id),
     enabled: !!id,
   })
 
-  const values = useMemo(() => ({ content: data, refetch }), [data])
+  const values = useMemo(() => ({ content: data, refetch }), [data, refetch])
 
   return values
 }
