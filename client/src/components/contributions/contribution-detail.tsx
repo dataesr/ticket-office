@@ -43,22 +43,18 @@ const ContributionDetail = ({
           <Col xs={12} md={9}>
             <Title as="h2" look="h5" className="fr-mb-0">
               {contribution?.name || ""}
-              <Text as="span" size="sm" className="fr-ml-1w fr-text--regular">
-                ({contribution?.id || ""})
-                <CopyButton
-                  text={contribution?.id || ""}
-                  copiedText={copiedText}
-                  onCopy={copyToClipboard}
-                  ariaLabel="Copier l'identifiant"
-                  disabled={!contribution?.id}
-                />
-              </Text>
             </Title>
-            {createdDate && (
-              <Text size="sm" className="fr-text-mention--grey fr-mb-0">
-                Reçu le {createdDate}
-              </Text>
-            )}
+            <Text size="sm" className="fr-text-mention--grey fr-mb-0">
+              {createdDate && `Reçu le ${createdDate} · `}
+              Réf. {contribution?.id || ""}
+              <CopyButton
+                text={contribution?.id || ""}
+                copiedText={copiedText}
+                onCopy={copyToClipboard}
+                ariaLabel="Copier l'identifiant"
+                disabled={!contribution?.id}
+              />
+            </Text>
           </Col>
           <Col xs={12} md={3}>
             <Row horizontalAlign="right">

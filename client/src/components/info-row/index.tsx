@@ -1,5 +1,6 @@
 import { Col, Text } from "@dataesr/dsfr-plus";
 import { CopyButton } from "../copy-button";
+import "./styles.scss";
 
 type InfoRowProps = {
   icon: string;
@@ -20,7 +21,7 @@ const InfoRow = ({
   copiedText,
   copyToClipboard,
 }: InfoRowProps) => (
-  <Col xs={12} md={6} xl={3}>
+  <Col xs={12} md={6} xl={4}>
     <Text size="xs" className="fr-text-mention--grey fr-mb-0">
       <span
         className={`fr-icon-${icon} fr-icon--sm fr-mr-1v`}
@@ -28,7 +29,10 @@ const InfoRow = ({
       />
       {label}
     </Text>
-    <Text size="sm" className={`fr-mb-0 ${valueClassName || ""}`}>
+    <Text
+      size="sm"
+      className={`info-row__value fr-mb-0 ${valueClassName || ""}`}
+    >
       {value}
       {copyText && (
         <CopyButton
