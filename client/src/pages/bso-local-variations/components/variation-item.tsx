@@ -12,10 +12,10 @@ import {
   Title,
 } from "@dataesr/dsfr-plus"
 import { BadgeStatus, StatusLabel } from "../../../utils"
-import { FaCopy } from "react-icons/fa"
 import "../styles/styles.scss"
 import { VariationItemProps } from "../types"
 import { CopyButton } from "../../../components/copy-button"
+import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard"
 import EditModal from "./edit-modal"
 import { tagGetColor, tagGetIcon } from "../config/tags"
 import downloadFile from "../actions/download-file"
@@ -30,7 +30,7 @@ import getFileContent from "../_utils/get-file-content"
 const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
   const [showEditModal, setShowEditModal] = useState<boolean>(false)
   const [showUploadModal, setShowUploadModal] = useState<boolean>(false)
-  const [copiedText, setCopiedText] = useState<string | null>(null)
+  const { copiedText, copyToClipboard } = useCopyToClipboard()
   const { getCodeFromBSO, getCommentsNameFromBSO } = useVariationsContext()
   const countCsv = readCSV(variation.csv)
   const { content: remoteContent, refetch } = getFileContent(
@@ -40,15 +40,6 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
   const indexTag: string = getBsoTaskStatus(variation.tags?.index)
   const codeTag: string = getCodeFromBSO(variation.structure?.id)
   const commentsName: string = getCommentsNameFromBSO(variation.structure?.id)
-
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text).then(() => {
-      setCopiedText(text)
-      setTimeout(() => {
-        setCopiedText(null)
-      }, 2000)
-    })
-  }
 
   return (
     <>
@@ -96,17 +87,12 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
         <Col>
           <Title look="h5">
             {variation.structure.name} ({variation.id})
-            <button
-              className={`copy-button ${
-                copiedText === variation.id ? "copied" : ""
-              }`}
-              onClick={() => copyToClipboard(variation?.id)}
-            >
-              {copiedText === variation.id && (
-                <span className="copied-text">Copié</span>
-              )}
-              <FaCopy size={14} color="#2196f3" className="copy-icon" />
-            </button>
+            <CopyButton
+              text={variation.id}
+              copiedText={copiedText}
+              onCopy={copyToClipboard}
+              ariaLabel="Copier l'identifiant de la demande"
+            />
           </Title>
         </Col>
         <Text size="sm">
@@ -135,6 +121,7 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
               text={variation.contact.email}
               copiedText={copiedText}
               onCopy={copyToClipboard}
+              ariaLabel="Copier l'email de contact"
             />
           </Text>
           <Text size="sm">
@@ -143,6 +130,7 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
               text={variation.structure.name}
               copiedText={copiedText}
               onCopy={copyToClipboard}
+              ariaLabel="Copier le nom de la structure"
             />
           </Text>
           <Text size="sm">
@@ -152,6 +140,7 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
               text={variation.structure.id}
               copiedText={copiedText}
               onCopy={copyToClipboard}
+              ariaLabel="Copier l'identifiant de la structure"
             />
           </Text>
           <Row>
@@ -162,6 +151,7 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
                 text={variation.structure.acronym}
                 copiedText={copiedText}
                 onCopy={copyToClipboard}
+                ariaLabel="Copier l'acronyme de la structure"
               />
             </Text>
             <Text className="fr-ml-2w" size="sm">

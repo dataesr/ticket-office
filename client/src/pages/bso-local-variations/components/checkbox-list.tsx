@@ -25,6 +25,7 @@ const CheckboxItem = ({ variation }: { variation: Variation }) => {
       <Row gutters verticalAlign="middle">
         <Col lg={1} className="fr-pt-0">
           <Checkbox
+            aria-label={`Sélectionner la demande de ${variation.structure.name} du ${new Date(variation.created_at).toLocaleDateString()}`}
             size="sm"
             value={variation.id}
             checked={checkedIds.includes(variation.id)}
