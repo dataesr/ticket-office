@@ -15,13 +15,14 @@ import { BadgeStatus, StatusLabel } from "../../../utils"
 import "../styles/styles.scss"
 import { VariationItemProps } from "../types"
 import { CopyButton } from "../../../components/copy-button"
+import InfoRow from "../../../components/info-row"
+import ResponseThread from "../../../components/response-thread"
 import { useCopyToClipboard } from "../../../hooks/useCopyToClipboard"
 import EditModal from "./edit-modal"
 import { tagGetColor, tagGetIcon } from "../config/tags"
 import downloadFile from "../actions/download-file"
 import readCSV from "../_utils/read-csv"
 import { useVariationsContext } from "../context"
-import Threads from "./threads"
 import UploadModal from "./upload-modal"
 import EmailBox from "./email-box"
 import getBsoTaskStatus from "../_utils/get-bso-task-status"
@@ -34,10 +35,13 @@ const describeCsv = (count: Record<string, number> = {}) =>
     .map((field) => `${count[field]} ${field === "doi" ? "DOI" : field}`)
     .join(", ")
 
+const formatAction = (date: string, team?: string[]) =>
+  `${team ? `par ${team} ` : ""}le ${new Date(date).toLocaleDateString()} à ${new Date(date).toLocaleTimeString()}`
+
 const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
   const [showEditModal, setShowEditModal] = useState<boolean>(false)
   const [showUploadModal, setShowUploadModal] = useState<boolean>(false)
-  const { copiedText, copyToClipboard } = useCopyToClipboard()
+  const copy = useCopyToClipboard()
   const { getCodeFromBSO, getCommentsNameFromBSO } = useVariationsContext()
   const countCsv = readCSV(variation.csv)
   const { content: remoteContent, refetch } = getFileContent(
@@ -90,24 +94,18 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
           )}
         </BadgeGroup>
       </Row>
-      <Row>
-        <Col>
-          <Title look="h5">
-            {variation.structure.name} ({variation.id})
-            <CopyButton
-              text={variation.id}
-              copiedText={copiedText}
-              onCopy={copyToClipboard}
-              ariaLabel="Copier l'identifiant de la demande"
-            />
-          </Title>
-        </Col>
-        <Text size="sm">
-          <i className="date">
-            Reçu le {new Date(variation.created_at)?.toLocaleDateString()}
-          </i>
-        </Text>
-      </Row>
+      <Title as="h2" look="h5" className="fr-mb-0">
+        {variation.structure.name}
+      </Title>
+      <Text size="sm" className="fr-text-mention--grey">
+        Reçu le {new Date(variation.created_at).toLocaleDateString()} · Réf. {variation.id}
+        <CopyButton
+          text={variation.id}
+          copiedText={copy.copiedText}
+          onCopy={copy.copyToClipboard}
+          ariaLabel="Copier l'identifiant de la demande"
+        />
+      </Text>
       {!variation.structure?.id && (
         <Notice className="fr-mb-2w" type="warning" closeMode="disallow">
           La demande ne contient pas d'identifiant de structure!
@@ -120,84 +118,55 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
             L'acronyme renseigné diffère de la configuration BSO!
           </Notice>
         )}
-      <Row>
-        <Col>
-          <Text size="sm">
-            Email de contact: <strong>{variation.contact.email}</strong>
-            <CopyButton
-              text={variation.contact.email}
-              copiedText={copiedText}
-              onCopy={copyToClipboard}
-              ariaLabel="Copier l'email de contact"
-            />
-          </Text>
-          <Text size="sm">
-            Nom de la structure: <strong>{variation.structure.name}</strong>
-            <CopyButton
-              text={variation.structure.name}
-              copiedText={copiedText}
-              onCopy={copyToClipboard}
-              ariaLabel="Copier le nom de la structure"
-            />
-          </Text>
-          <Text size="sm">
-            ID de la structure:{" "}
-            <strong>{variation.structure?.id || "Non renseigné"}</strong>
-            <CopyButton
-              text={variation.structure.id}
-              copiedText={copiedText}
-              onCopy={copyToClipboard}
-              ariaLabel="Copier l'identifiant de la structure"
-            />
-          </Text>
-          <Row>
-            <Text size="sm">
-              Acronyme de la structure:{" "}
-              <strong>{variation.structure?.acronym || "Non renseigné"}</strong>
-              <CopyButton
-                text={variation.structure.acronym}
-                copiedText={copiedText}
-                onCopy={copyToClipboard}
-                ariaLabel="Copier l'acronyme de la structure"
-              />
-            </Text>
-            <Text className="fr-ml-2w" size="sm">
-              {"(Config: "}
-              <strong>{commentsName || "Non renseigné"}</strong>
-              {") "}
-            </Text>
-          </Row>
-        </Col>
-      </Row>
-      <Row>
-        <Col>
-          {variation?.modified_at && !variation?.treated_at && (
-            <Text size="sm">
-              {variation.team ? `Édité par ${variation.team} le ` : ""}
-              <strong>
-                {new Date(variation.modified_at).toLocaleDateString()} à{" "}
-                {new Date(variation.modified_at).toLocaleTimeString()}
-              </strong>
-            </Text>
-          )}
-          {variation?.treated_at && (
-            <Text size="sm">
-              Traité ({variation?.team || ""})
-              <strong>
-                : {new Date(variation.treated_at).toLocaleDateString()} à{" "}
-                {new Date(variation.treated_at).toLocaleTimeString()}
-              </strong>
-            </Text>
-          )}
-        </Col>
-        <Col>
-          {variation?.comment && (
-            <Text size="sm">
-              Commentaire ({variation.team ? variation.team[0] : ""}){" "}
-              <strong>: {variation.comment}</strong>
-            </Text>
-          )}
-        </Col>
+      <Row gutters className="fr-mb-2w">
+        <InfoRow
+          {...copy}
+          icon="mail-line"
+          label="Email de contact"
+          value={variation.contact.email}
+          copyText={variation.contact.email}
+        />
+        <InfoRow
+          {...copy}
+          icon="building-line"
+          label="Nom de la structure"
+          value={variation.structure.name}
+          copyText={variation.structure.name}
+        />
+        <InfoRow
+          {...copy}
+          icon="links-line"
+          label="ID de la structure"
+          value={variation.structure?.id || "Non renseigné"}
+          copyText={variation.structure?.id}
+        />
+        <InfoRow
+          {...copy}
+          icon="bookmark-line"
+          label="Acronyme de la structure"
+          value={variation.structure?.acronym || "Non renseigné"}
+          copyText={variation.structure?.acronym}
+        />
+        <InfoRow
+          {...copy}
+          icon="settings-5-line"
+          label="Nom dans la configuration BSO"
+          value={commentsName || "Non renseigné"}
+        />
+        {variation.modified_at && !variation.treated_at && (
+          <InfoRow {...copy} icon="edit-line" label="Modifié" value={formatAction(variation.modified_at, variation.team)} />
+        )}
+        {variation.treated_at && (
+          <InfoRow {...copy} icon="team-line" label="Traité" value={formatAction(variation.treated_at, variation.team)} />
+        )}
+        {variation.comment && (
+          <InfoRow
+            {...copy}
+            icon="message-2-line"
+            label={`Commentaire${variation.team?.[0] ? ` (${variation.team[0]})` : ""}`}
+            value={variation.comment}
+          />
+        )}
       </Row>
       <Row gutters>
         <Col md={7}>
@@ -258,7 +227,7 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
           Charger le fichier sur OVH
         </Button>
       </ButtonGroup>
-      <Threads variation={variation} />
+      <ResponseThread threads={variation.threads} contributorName={variation.contact.email} />
       <EmailBox variation={variation} />
     </>
   )
