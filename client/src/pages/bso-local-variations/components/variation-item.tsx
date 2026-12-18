@@ -4,8 +4,8 @@ import {
   BadgeGroup,
   Button,
   ButtonGroup,
+  Callout,
   Col,
-  Container,
   Notice,
   Row,
   Text,
@@ -26,6 +26,13 @@ import UploadModal from "./upload-modal"
 import EmailBox from "./email-box"
 import getBsoTaskStatus from "../_utils/get-bso-task-status"
 import getFileContent from "../_utils/get-file-content"
+
+const CSV_FIELDS = ["doi", "hal_coll_code", "hal_id", "hal_struct_id", "nnt_etab", "nnt_id"]
+
+const describeCsv = (count: Record<string, number> = {}) =>
+  CSV_FIELDS.filter((field) => count[field])
+    .map((field) => `${count[field]} ${field === "doi" ? "DOI" : field}`)
+    .join(", ")
 
 const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
   const [showEditModal, setShowEditModal] = useState<boolean>(false)
@@ -192,81 +199,40 @@ const VariationItem: React.FC<VariationItemProps> = ({ variation }) => {
           )}
         </Col>
       </Row>
-      <Row>
-        <Col md={7} lg={7}>
-          <Container fluid className="fileContentRequest">
-            <Text size="sm">Le périmètre contient: </Text>
-            <ul>
-              {!!countCsv.doi && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.doi} DOI`}</li>
-              )}
-              {!!countCsv.hal_coll_code && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.hal_coll_code} hal_coll_code`}</li>
-              )}
-              {!!countCsv.hal_id && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.hal_id} hal_id`}</li>
-              )}
-              {!!countCsv.hal_struct_id && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.hal_struct_id} hal_struct_id`}</li>
-              )}
-              {!!countCsv.nnt_etab && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.nnt_etab} nnt_etab`}</li>
-              )}
-              {!!countCsv.nnt_id && (
-                <li className="fr-text--sm fr-mb-0">{`${countCsv.nnt_id} nnt_id`}</li>
-              )}
-            </ul>
-            <Button
-              variant="text"
-              size="sm"
-              icon="download-line"
-              onClick={() => downloadFile(variation)}
-              disabled={!variation.csv}
-            >
-              Télécharger le fichier
-            </Button>
-          </Container>
+      <Row gutters>
+        <Col md={7}>
+          <Callout
+            action={
+              <Button
+                variant="secondary"
+                size="sm"
+                icon="download-line"
+                onClick={() => downloadFile(variation)}
+                disabled={!variation.csv}
+              >
+                Télécharger le fichier
+              </Button>
+            }
+            color="brown-caramel"
+            title="Périmètre de la demande"
+          >
+            {describeCsv(countCsv) || "Aucun identifiant"}
+          </Callout>
         </Col>
-        <Col md={5} lg={5}>
-          <Container fluid className="fileContentRemote">
-            {remoteContent ? (
-              <>
-                <Text size="sm">{`Fichier ${variation.structure?.id}.csv trouvé sur OVH: `}</Text>
-                {countRemoteCsv && (
-                  <ul>
-                    {!!countRemoteCsv.doi && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.doi} DOI`}</li>
-                    )}
-                    {!!countRemoteCsv.hal_coll_code && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.hal_coll_code} hal_coll_code`}</li>
-                    )}
-                    {!!countRemoteCsv.hal_id && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.hal_id} hal_id`}</li>
-                    )}
-                    {!!countRemoteCsv.hal_struct_id && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.hal_struct_id} hal_struct_id`}</li>
-                    )}
-                    {!!countRemoteCsv.nnt_etab && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.nnt_etab} nnt_etab`}</li>
-                    )}
-                    {!!countRemoteCsv.nnt_id && (
-                      <li className="fr-text--sm fr-mb-0">{`${countRemoteCsv.nnt_id} nnt_id`}</li>
-                    )}
-                  </ul>
-                )}
-              </>
-            ) : (
-              <Text size="sm">{`Fichier ${variation.structure?.id}.csv non trouvé sur OVH. `}</Text>
-            )}
-            <Button
-              variant="text"
-              size="sm"
-              icon="refresh-line"
-              onClick={() => refetch()}
-            >
-              Actualiser
-            </Button>
-          </Container>
+        <Col md={5}>
+          <Callout
+            action={
+              <Button variant="secondary" size="sm" icon="refresh-line" onClick={() => refetch()}>
+                Actualiser
+              </Button>
+            }
+            color="blue-ecume"
+            title="Fichier sur OVH"
+          >
+            {remoteContent
+              ? `${variation.structure?.id}.csv : ${describeCsv(countRemoteCsv) || "aucun identifiant"}`
+              : `${variation.structure?.id}.csv non trouvé`}
+          </Callout>
         </Col>
       </Row>
       <EditModal
