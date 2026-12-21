@@ -1,5 +1,9 @@
 {
   "name": "ticket-office",
+  "version": "4.3.0",
+  "devDependencies": {
+    "baseline-browser-mapping": "^2.11.39"
+  },
   "private": true,
   "scripts": {
     "start": "bun --filter '*' dev",
@@ -14,12 +18,5 @@
   "workspaces": [
     "server",
     "client"
-  ],
-  "version": "4.3.0",
-  "devDependencies": {
-    "baseline-browser-mapping": "^2.11.39"
-  },
-  "dependencies": {
-    "@dataesr/dsfr-plus": "^1.15.4"
-  }
+  ]
 }
