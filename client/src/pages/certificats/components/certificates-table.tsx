@@ -1,4 +1,4 @@
-import { Badge, Text } from "@dataesr/dsfr-plus";
+import { Badge, Table, Text } from "@dataesr/dsfr-plus";
 import { Certificate } from "../api";
 import { CERTIFICATE_OWNERS, Organisme } from "../certificate-owners";
 
@@ -33,68 +33,47 @@ const OrganismeBadge = ({ organisme }: { organisme?: Organisme }) =>
 type CertificatesTableProps = { certificates: Certificate[] };
 
 const CertificatesTable = ({ certificates }: CertificatesTableProps) => (
-  <div className="fr-table fr-table--no-caption fr-table--layout-fixed">
-    <table>
-      <caption>Certificats SSL surveillés</caption>
-      <thead>
-        <tr>
-          <th scope="col">Site</th>
-          <th scope="col">Date d'expiration</th>
-          <th scope="col">Jours restants</th>
-          <th scope="col">Statut</th>
-          <th scope="col">Urgence</th>
-          <th scope="col">Gestion</th>
-          <th scope="col">Hébergement</th>
-        </tr>
-      </thead>
-      <tbody>
-        {certificates.map((certificate) => {
-          const owner = CERTIFICATE_OWNERS[certificate.site];
+  <Table
+    caption="Certificats SSL surveillés"
+    captionPosition="hidden"
+    className="fr-table--layout-fixed"
+    headers={[
+      "Site",
+      "Date d'expiration",
+      "Jours restants",
+      "Statut",
+      "Urgence",
+      "Gestion",
+      "Hébergement",
+    ]}
+    rows={certificates.map((certificate) => {
+      const owner = CERTIFICATE_OWNERS[certificate.site];
 
-          return (
-            <tr key={certificate.site}>
-              <td>
-                <strong>{certificate.site}</strong>
-                {certificate.error && (
-                  <Text size="xs" className="fr-text-default--error fr-mb-0">
-                    {certificate.error}
-                  </Text>
-                )}
-              </td>
-              <td>{certificate.expiration}</td>
-              <td>
-                <Text
-                  as="span"
-                  className={getRemainingDaysClassName(
-                    certificate.joursRestants
-                  )}
-                >
-                  {certificate.joursRestants < 0
-                    ? "Expiré"
-                    : certificate.joursRestants}
-                </Text>
-              </td>
-              <td>{certificate.statut}</td>
-              <td>
-                <Badge
-                  color={URGENCE_COLORS[certificate.urgence] ?? "info"}
-                  size="sm"
-                >
-                  {certificate.urgence}
-                </Badge>
-              </td>
-              <td>
-                <OrganismeBadge organisme={owner?.gestion} />
-              </td>
-              <td>
-                <OrganismeBadge organisme={owner?.hebergement} />
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
-  </div>
+      return [
+        <>
+          <strong>{certificate.site}</strong>
+          {certificate.error && (
+            <Text size="xs" className="fr-text-default--error fr-mb-0">
+              {certificate.error}
+            </Text>
+          )}
+        </>,
+        certificate.expiration,
+        <Text
+          as="span"
+          className={getRemainingDaysClassName(certificate.joursRestants)}
+        >
+          {certificate.joursRestants < 0 ? "Expiré" : certificate.joursRestants}
+        </Text>,
+        certificate.statut,
+        <Badge color={URGENCE_COLORS[certificate.urgence] ?? "info"} size="sm">
+          {certificate.urgence}
+        </Badge>,
+        <OrganismeBadge organisme={owner?.gestion} />,
+        <OrganismeBadge organisme={owner?.hebergement} />,
+      ];
+    })}
+  />
 );
 
 export default CertificatesTable;
