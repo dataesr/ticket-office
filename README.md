@@ -23,6 +23,10 @@ BASE_API_URL="https://ticket-office.staging.dataesr.ovh"
 VITE_TICKET_OFFICE_API_AUTHORIZATION (ask me)
 ```
 
+## Update dsfr-plus version
+
+`bun add "@dataesr/dsfr-plus@^1.15.4"`
+
 ## Server
 
 Create a .env.local (ask me mine) under the `/server` folder.
